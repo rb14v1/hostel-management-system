@@ -2,12 +2,18 @@ from pydantic_settings import BaseSettings, SettingsConfigDict
 
 
 class Settings(BaseSettings):
-    mongodb_uri: str = "mongodb://localhost:27017"
-    database_name: str = "hostel_management"
-    jwt_secret: str = "havendesk-hms-super-secret-change-in-production"
-    jwt_algorithm: str = "HS256"
-    access_token_expire_minutes: int = 720
-    cors_origins: str = "http://localhost:5173,http://127.0.0.1:5173"
+    """Runtime configuration, read from environment variables (or a local .env file).
+
+    Every field is required: the application fails fast at startup with a
+    validation error if any variable listed in .env.example is missing.
+    """
+
+    mongodb_uri: str
+    database_name: str
+    jwt_secret: str
+    jwt_algorithm: str
+    access_token_expire_minutes: int
+    cors_origins: str
 
     model_config = SettingsConfigDict(env_file=".env", extra="ignore")
 
